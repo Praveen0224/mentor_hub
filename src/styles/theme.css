@@ -1,0 +1,190 @@
+/* MentorHub Design System & Theme Tokens */
+:root {
+  --mh-bg: #f8fafc;
+  --mh-surface: #ffffff;
+  --mh-surface-subtle: #f1f5f9;
+  --mh-border: #e2e8f0;
+  --mh-border-strong: #cbd5e1;
+
+  --mh-text-primary: #0f172a;
+  --mh-text-secondary: #475569;
+  --mh-text-muted: #64748b;
+
+  --mh-primary: #2563eb;
+  --mh-primary-hover: #1d4ed8;
+  --mh-primary-soft: #eff6ff;
+
+  --mh-success: #16a34a;
+  --mh-success-soft: #f0fdf4;
+  --mh-warning: #d97706;
+  --mh-warning-soft: #fffbeb;
+  --mh-danger: #dc2626;
+  --mh-danger-soft: #fef2f2;
+  --mh-info: #0284c7;
+  --mh-info-soft: #f0f9ff;
+
+  --mh-radius-sm: 6px;
+  --mh-radius-md: 10px;
+  --mh-radius-lg: 14px;
+  --mh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --mh-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --mh-sidebar-width: 256px;
+  --mh-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body {
+  background-color: var(--mh-bg);
+  color: var(--mh-text-primary);
+  font-family: var(--mh-font-sans);
+}
+
+/* Clean Card Surface */
+.mh-card {
+  background-color: var(--mh-surface);
+  border: 1px solid var(--mh-border);
+  border-radius: var(--mh-radius-lg);
+  box-shadow: var(--mh-shadow-sm);
+}
+
+.mh-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--mh-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mh-card-body {
+  padding: 1.25rem;
+}
+
+/* Primary Button Overrides */
+.btn-mh-primary {
+  background-color: var(--mh-primary);
+  border-color: var(--mh-primary);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: var(--mh-radius-sm);
+}
+
+.btn-mh-primary:hover,
+.btn-mh-primary:focus {
+  background-color: var(--mh-primary-hover);
+  border-color: var(--mh-primary-hover);
+  color: #ffffff;
+}
+
+/* Status Badges */
+.mh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
+.mh-badge-primary {
+  background-color: var(--mh-primary-soft);
+  color: var(--mh-primary);
+}
+
+.mh-badge-success {
+  background-color: var(--mh-success-soft);
+  color: var(--mh-success);
+}
+
+.mh-badge-warning {
+  background-color: var(--mh-warning-soft);
+  color: var(--mh-warning);
+}
+
+.mh-badge-danger {
+  background-color: var(--mh-danger-soft);
+  color: var(--mh-danger);
+}
+
+.mh-badge-neutral {
+  background-color: var(--mh-surface-subtle);
+  color: var(--mh-text-secondary);
+}
+
+/* Clean Tables */
+.mh-table > :not(caption) > * > * {
+  padding: 0.75rem 1rem;
+  border-bottom-color: var(--mh-border);
+  vertical-align: middle;
+}
+
+.mh-table thead th {
+  background-color: var(--mh-surface-subtle);
+  color: var(--mh-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--mh-border);
+}
+
+/* Form Controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--mh-primary);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* App Shell & Responsive Sidebar */
+.mh-shell {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--mh-bg);
+}
+
+.mh-sidebar {
+  width: var(--mh-sidebar-width);
+  background-color: var(--mh-surface);
+  border-right: 1px solid var(--mh-border);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.mh-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--mh-radius-sm);
+  color: var(--mh-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mh-nav-link:hover {
+  background-color: var(--mh-surface-subtle);
+  color: var(--mh-text-primary);
+}
+
+.mh-nav-link.active {
+  background-color: var(--mh-primary-soft);
+  color: var(--mh-primary);
+  font-weight: 600;
+}
+
+.mh-topbar {
+  height: 60px;
+  background-color: var(--mh-surface);
+  border-bottom: 1px solid var(--mh-border);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+

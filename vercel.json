@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/internal/weekly-summary",
+      "schedule": "0 18 * * 0"
+    },
+    {
+      "path": "/api/internal/sheets-sync",
+      "schedule": "0 */6 * * *"
+    }
+  ]
+}
