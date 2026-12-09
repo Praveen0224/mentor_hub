@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   Plus,
   Trash2,
@@ -12,6 +12,7 @@ import {
   Award,
   Clock,
   HelpCircle,
+  Upload,
 } from "lucide-react";
 import { TEST_CATEGORIES, QUESTION_TYPES } from "@/lib/validations/test";
 import StatusBadge from "@/components/dashboard/StatusBadge";
@@ -70,7 +71,69 @@ export default function MentorTestsManager({ initialTests, initialAttempts }) {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", text: "" });
+  const headerImportRef = useRef(null);
+  const modalImportRef = useRef(null);
+
+  async function handleDocumentImport(e, mode = "new") {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setImporting(true);
+    setFeedback({ type: "", text: "" });
+
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+
+      const res = await fetch("/api/tests/import", {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({
+          type: "danger",
+          text: data.error || "Failed to import quiz from document.",
+        });
+        return;
+      }
+
+      if (mode === "new") {
+        setEditingId(null);
+        setForm({
+          ...EMPTY_FORM,
+          title: data.titleSuggestion || "Imported Quiz",
+          questions: data.questions || [createBlankQuestion("mcq")],
+        });
+        setShowModal(true);
+      } else {
+        setForm((prev) => ({
+          ...prev,
+          questions: [
+            ...(prev.questions || []).filter(
+              (q) => q.prompt && q.prompt.trim() !== ""
+            ),
+            ...(data.questions || []),
+          ],
+        }));
+      }
+
+      setFeedback({
+        type: "success",
+        text: `Generated ${data.count} question(s) from "${file.name}". Review and save below.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "danger",
+        text: err.message || "Network error while importing document.",
+      });
+    } finally {
+      setImporting(false);
+    }
+  }
 
   async function refreshAll() {
     const res = await fetch("/api/tests");
@@ -242,14 +305,32 @@ export default function MentorTestsManager({ initialTests, initialAttempts }) {
             Create interactive timed quizzes with MCQ, True/False, and Short Answer questions.
           </p>
         </div>
-        <button
-          type="button"
-          className="btn btn-sm btn-mh-primary d-inline-flex align-items-center gap-2 px-3 py-2"
-          onClick={openCreate}
-        >
-          <Plus size={16} />
-          <span>Create Quiz</span>
-        </button>
+        <div className="d-flex flex-wrap gap-2">
+          <input
+            ref={headerImportRef}
+            type="file"
+            accept=".pdf,.docx,.txt,.md"
+            className="d-none"
+            onChange={(e) => handleDocumentImport(e, "new")}
+          />
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2 px-3 py-2"
+            disabled={importing}
+            onClick={() => headerImportRef.current?.click()}
+          >
+            <Upload size={15} />
+            <span>{importing ? "Generating..." : "Import PDF / DOCX"}</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm btn-mh-primary d-inline-flex align-items-center gap-2 px-3 py-2"
+            onClick={openCreate}
+          >
+            <Plus size={16} />
+            <span>Create Quiz</span>
+          </button>
+        </div>
       </div>
 
       {feedback.text && (
@@ -545,7 +626,23 @@ export default function MentorTestsManager({ initialTests, initialAttempts }) {
                     <h6 className="fw-bold mb-0">
                       Questions ({form.questions.length})
                     </h6>
-                    <div className="d-flex gap-1">
+                    <div className="d-flex flex-wrap gap-1">
+                      <input
+                        ref={modalImportRef}
+                        type="file"
+                        accept=".pdf,.docx,.txt,.md"
+                        className="d-none"
+                        onChange={(e) => handleDocumentImport(e, "append")}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-outline-success btn-sm d-inline-flex align-items-center gap-1"
+                        disabled={importing}
+                        onClick={() => modalImportRef.current?.click()}
+                      >
+                        <Upload size={13} />
+                        <span>{importing ? "Importing..." : "Import PDF/DOCX"}</span>
+                      </button>
                       <button
                         type="button"
                         className="btn btn-xs btn-outline-primary btn-sm"
