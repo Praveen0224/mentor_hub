@@ -95,6 +95,8 @@ export default function StudentsManager({ initialData }) {
       setCreateForm(EMPTY_CREATE_FORM);
       setFeedback({ type: "success", text: `Student "${data.student.full_name}" added.` });
       await fetchStudents({ nextPage: 1 });
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while adding student." });
     } finally {
       setSubmitting(false);
     }
@@ -130,6 +132,8 @@ export default function StudentsManager({ initialData }) {
       setEditingStudent(null);
       setFeedback({ type: "success", text: `Updated "${data.student.full_name}".` });
       await fetchStudents({ nextPage: page });
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while updating student." });
     } finally {
       setSubmitting(false);
     }

@@ -240,7 +240,7 @@ export async function syncTaskSubmissionToSheet(submission) {
     submission.id,
     submission.task_assignment_id || "",
     submission.student_id || "",
-    submission.version_number ?? 1,
+    submission.attempt_number ?? 1,
     submission.explanation || "",
     submission.figma_url || "",
     submission.github_url || "",

@@ -40,6 +40,8 @@ export default function StudentProfileForm({ initialProfile }) {
 
       setProfile(data.profile);
       setFeedback({ type: "success", text: "Profile updated successfully." });
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while updating profile." });
     } finally {
       setSaving(false);
     }

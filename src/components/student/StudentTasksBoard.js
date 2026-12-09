@@ -91,6 +91,8 @@ export default function StudentTasksBoard({ initialAssignments }) {
       });
       setFeedback({ type: "success", text: "Work submitted for mentor review." });
       await refreshTasks();
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while submitting work." });
     } finally {
       setSaving(false);
     }

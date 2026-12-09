@@ -112,6 +112,8 @@ export default function MentorTasksManager({ initialAssignments, students }) {
       });
       setFeedback({ type: "success", text: "Task created and assigned." });
       await refreshTasks();
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while saving." });
     } finally {
       setSaving(false);
     }
@@ -141,6 +143,8 @@ export default function MentorTasksManager({ initialAssignments, students }) {
       setReviewForm({ decision: "approved", feedback_text: "" });
       setFeedback({ type: "success", text: "Review feedback saved." });
       await refreshTasks();
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while saving." });
     } finally {
       setSaving(false);
     }

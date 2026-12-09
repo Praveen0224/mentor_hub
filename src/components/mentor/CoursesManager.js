@@ -80,6 +80,8 @@ export default function CoursesManager({ initialCourses, students }) {
         text: editingCourse ? "Course updated." : "Course created.",
       });
       await refreshCourses();
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while saving course." });
     } finally {
       setSaving(false);
     }
@@ -131,6 +133,8 @@ export default function CoursesManager({ initialCourses, students }) {
       setSelectedStudentIds([]);
       setFeedback({ type: "success", text: "Students enrolled successfully." });
       await refreshCourses();
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while saving course." });
     } finally {
       setSaving(false);
     }
@@ -157,6 +161,8 @@ export default function CoursesManager({ initialCourses, students }) {
       setSessionTarget(null);
       setFeedback({ type: "success", text: "Class session scheduled." });
       await refreshCourses();
+    } catch (err) {
+      setFeedback({ type: "danger", text: err.message || "Network error while saving course." });
     } finally {
       setSaving(false);
     }
