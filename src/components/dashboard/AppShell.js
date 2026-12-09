@@ -14,6 +14,7 @@ import {
   BarChart3,
   UserCircle,
   Menu,
+  HelpCircle,
 } from "lucide-react";
 import LogoutButton from "@/components/common/LogoutButton";
 
@@ -24,6 +25,7 @@ const NAV_ITEMS = {
     { href: "/mentor/courses", label: "Courses", icon: BookOpen },
     { href: "/mentor/attendance", label: "Attendance", icon: CalendarCheck },
     { href: "/mentor/tasks", label: "Tasks", icon: ClipboardList },
+    { href: "/mentor/tests", label: "Online Tests", icon: HelpCircle },
     { href: "/mentor/reports", label: "Daily Reports", icon: FileText },
     { href: "/mentor/announcements", label: "Announcements", icon: Megaphone },
     { href: "/mentor/weekly-summary", label: "Weekly Summary", icon: BarChart3 },
@@ -33,6 +35,7 @@ const NAV_ITEMS = {
     { href: "/student/courses", label: "My Courses", icon: BookOpen },
     { href: "/student/attendance", label: "Attendance", icon: CalendarCheck },
     { href: "/student/tasks", label: "My Tasks", icon: ClipboardList },
+    { href: "/student/tests", label: "Quizzes & Tests", icon: HelpCircle },
     { href: "/student/daily-report", label: "Daily Report", icon: FileText },
     { href: "/student/announcements", label: "Announcements", icon: Megaphone },
     { href: "/student/profile", label: "Profile", icon: UserCircle },
