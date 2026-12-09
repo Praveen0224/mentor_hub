@@ -92,11 +92,20 @@ export default function MentorTestsManager({ initialTests, initialAttempts }) {
         method: "POST",
         body: fd,
       });
-      const data = await res.json();
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {
+          error:
+            "Server returned an invalid response while parsing the file. Restart the dev server and try again.",
+        };
+      }
       if (!res.ok) {
         setFeedback({
           type: "danger",
-          text: data.error || "Failed to import quiz from document.",
+          text: data.error || `Import failed (HTTP ${res.status}).`,
         });
         return;
       }
